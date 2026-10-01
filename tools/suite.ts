@@ -281,6 +281,47 @@ const LIVE: Live[] = [
       };
     },
   },
+  {
+    id: 'storage.block.coordinates_fold_as_float32',
+    async run(d) {
+      const COL = ['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray', 'light_gray', 'cyan', 'purple', 'blue', 'brown', 'green', 'red', 'black'];
+      const z = 1_000_003, y = 300;
+      const runs: { base: number; mismatches: string[] }[] = [];
+      for (const base of [8_388_604, 16_777_212, 33_554_426, 67_108_854]) {
+        const xs = Array.from({ length: 12 }, (_, i) => base + i);
+        const name = `bedshock_fold_${base}`;
+        const mismatches: string[] = [];
+        try {
+          await d.tickingArea(name, { x: base - 4, y, z }, { x: base + 16, y, z });
+          for (const [i, x] of xs.entries()) {
+            await d.program([{ call: ['mc', 'BlockPermutation', 'resolve'], args: [`minecraft:${COL[i]}_wool`] }, { call: ['player', 'dimension', 'setBlockPermutation'], args: [{ x, y, z }, { $: 0 }] }]);
+          }
+          // The prediction: an address is the float32 it rounds to; the last write to that float wins.
+          const lastWriter = new Map<number, number>();
+          xs.forEach((x, i) => lastWriter.set(Math.fround(x), i));
+          for (const x of xs) {
+            const got = String(((await d.call('player.dimension.getBlock', [{ x, y, z }])) as { typeId?: string } | null)?.typeId ?? '');
+            const want = `minecraft:${COL[lastWriter.get(Math.fround(x))!]}_wool`;
+            if (got !== want) mismatches.push(`${x}: want ${want} got ${got}`);
+          }
+        } catch (e) {
+          mismatches.push(`could not run at ${base}: ${(e as Error).message.slice(0, 120)}`);
+        } finally {
+          for (const x of xs) {
+            await d.program([{ call: ['mc', 'BlockPermutation', 'resolve'], args: ['minecraft:air'] }, { call: ['player', 'dimension', 'setBlockPermutation'], args: [{ x, y, z }, { $: 0 }] }]).catch(() => {});
+          }
+          await d.call('world.tickingAreaManager.removeTickingArea', [name]).catch(() => {});
+        }
+        runs.push({ base, mismatches });
+      }
+      const ok = runs.every((r) => r.mismatches.length === 0);
+      return {
+        verdict: ok ? 'YES' : 'NO',
+        measurement: { runs, rule: 'address -> Math.fround(address); last write wins' },
+        evidence: ok ? 'every read matched float32 rounding, at 2^23, 2^24, 2^25 and 2^26' : runs.map((r) => `${r.base}: ${r.mismatches.length} mismatch(es)`).join('; '),
+      };
+    },
+  },
 ];
 
 /** Pack probes safe to run with nobody asked: headless rows only, nothing on the player's screen. */

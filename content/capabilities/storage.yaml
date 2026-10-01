@@ -220,3 +220,20 @@ capabilities:
     method: automated
     surface: engine
     probe: director
+
+  - id: storage.block.coordinates_fold_as_float32
+    question: >-
+      Past 2^24, do block addresses fold together exactly as rounding the integer coordinate to the
+      nearest float32 (ties to even) predicts -- and identically every time?
+    decides: >-
+      Whether the far reaches are usable by rule rather than avoided: if the fold is exactly float32
+      rounding, a layout can place data only on representable coordinates and never collide, and the
+      many-to-one map is itself predictable.
+    method: automated
+    surface: engine
+    probe: director
+    depends_on: [storage.region.loads_without_a_player]
+    notes: >-
+      First seen on an iPad (2026-10-01) by hand: 16,777,216 and 16,777,217 were one block;
+      16,777,219-221 were one block; 33,554,431-434 were one block; last write wins; identical across
+      repeated runs. The test predicts every read with Math.fround and checks the device agrees.

@@ -125,6 +125,7 @@ is how you find out the day it starts working.
 | `storage.block.exact_at_extreme_coordinates` | · |
 | `storage.block.bedrock_floor_writable` | · |
 | `storage.structure.largest_empty` | · |
+| `storage.block.coordinates_fold_as_float32` | · |
 | **ui** |  |
 | `ui.form.button_icon_resolves_an_unindexed_path` | · |
 | `ui.form.button_icon_resolves_a_bare_atlas_key` | · |
@@ -1820,6 +1821,18 @@ Keeping state in the world itself rather than in scoreboards or dynamic properti
 
 **Never measured.** This row is a guess, however confident the prose around it sounds.
 
+### `storage.block.coordinates_fold_as_float32`
+
+**Past 2^24, do block addresses fold together exactly as rounding the integer coordinate to the nearest float32 (ties to even) predicts -- and identically every time?**
+
+*Decides:* Whether the far reaches are usable by rule rather than avoided: if the fold is exactly float32 rounding, a layout can place data only on representable coordinates and never collide, and the many-to-one map is itself predictable.
+
+<sub>method: `automated` · surface: `engine` · probe: `director` · rests on: `storage.region.loads_without_a_player`</sub>
+
+**Never measured.** This row is a guess, however confident the prose around it sounds.
+
+> First seen on an iPad (2026-10-01) by hand: 16,777,216 and 16,777,217 were one block; 16,777,219-221 were one block; 33,554,431-434 were one block; last write wins; identical across repeated runs. The test predicts every read with Math.fround and checks the device agrees.
+
 ## ui
 
 `@minecraft/server-ui` is the only surface where a pack can draw an arbitrary picture per stack, which makes what a button's icon path actually resolves the most valuable unmeasured thing in this file. Everything else here is about the boundaries of the form API -- what it cannot be made to do, recorded so nobody spends a session finding out.
@@ -1956,5 +1969,5 @@ other repositories can carry `@requires bedshock:<id>` and `bedshock check` will
 if the cited row is not settled at that pack's `min_engine_version` — so a design can never
 quietly come to rest on a guess.
 
-<sub>92 capabilities · 28 observations · 1 version(s): 1.21.120</sub>
+<sub>93 capabilities · 28 observations · 1 version(s): 1.21.120</sub>
 
