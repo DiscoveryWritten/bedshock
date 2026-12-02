@@ -5,10 +5,15 @@ prepared, the pin is recorded, and the range below is what moved. What is missin
 needs judgement.
 
 - **Advocate:** `feasibility`  ·  **Branch:** `advocate/feasibility`
-- **Subject commit:** `0ae413cb65f6606af492f4205007b2f370438511`
-- **Range:** _first session — no range yet; form an opening position_
-- **Opened:** 2026-10-01
+- **Subject commit:** `075b50d91f2168b9c702250acf8bddeae4ef4014`
+- **Range:** `0ae413cb65f6606af492f4205007b2f370438511..075b50d91f2168b9c702250acf8bddeae4ef4014`
+- **Opened:** 2026-12-02
 
+## What moved
+
+| commit | date | subject |
+| --- | --- | --- |
+| `075b50d` | 2026-11-25 | Merge pull request #19 from DiscoveryWritten/feat/parts |
 
 ## Doing it
 
@@ -18,7 +23,7 @@ needs judgement.
 3. **You are already standing in your workspace.** `POSITION.md`, `COMPLAINTS.md` and
    `ASKS.md` are here, carried forward from last time. Rewrite `POSITION.md` whole; carry the
    other two forward with your edits.
-4. Write `sessions/2026-10-01.md` — the range, what changed, and
+4. Write `sessions/2026-12-02.md` — the range, what changed, and
    what you deliberately did **not** say.
 5. **Delete this file.** An order left behind reads as a session still owed.
 6. Commit on this branch and push. Never merge it into `main`.
@@ -28,12 +33,18 @@ needs judgement.
 {
   "advocate": "feasibility",
   "branch": "advocate/feasibility",
-  "subject": "0ae413cb65f6606af492f4205007b2f370438511",
-  "since": null,
-  "range": null,
-  "first": true,
+  "subject": "075b50d91f2168b9c702250acf8bddeae4ef4014",
+  "since": "0ae413cb65f6606af492f4205007b2f370438511",
+  "range": "0ae413cb65f6606af492f4205007b2f370438511..075b50d91f2168b9c702250acf8bddeae4ef4014",
+  "first": false,
   "quiet": false,
-  "commits": [],
+  "commits": [
+    {
+      "sha": "075b50d91f2168b9c702250acf8bddeae4ef4014",
+      "date": "2026-11-25",
+      "subject": "Merge pull request #19 from DiscoveryWritten/feat/parts"
+    }
+  ],
   "writes": [],
   "constitution": null
 }
